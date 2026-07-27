@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+*.db
+*.db-journal
+
+# Model checkpoints
+ml/model.pkl
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+frontend/out/
+
+# OS/IDEs
+.DS_Store
+.vscode/
+.idea/
+.project
+.pydevproject

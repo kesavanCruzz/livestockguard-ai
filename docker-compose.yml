@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: livestockguard-db
+    restart: always
+    environment:
+      POSTGRES_USER: livestockguard
+      POSTGRES_PASSWORD: guardpass_secure_2026
+      POSTGRES_DB: livestockguard_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: livestockguard-backend
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://livestockguard:guardpass_secure_2026@db:5432/livestockguard_db
+      - SECRET_KEY=supersecret_livestockguard_key_2026_change_me
+      - SIMULATION_INTERVAL_SECONDS=5.0
+      - DEMO_MODE=True
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: livestockguard-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
